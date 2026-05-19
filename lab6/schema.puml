@@ -1,0 +1,68 @@
+@startuml
+skinparam handwritten false
+skinparam monochrome true
+skinparam packageStyle rect
+skinparam defaultFontName "Courier"
+
+package "MongoDB Collections" {
+
+  entity "users" {
+    * _id : ObjectId
+    --
+    id : Long
+    full_name : String
+    email : String
+    phone : String
+    created_at : Date
+  }
+
+  entity "products" {
+    * _id : ObjectId
+    --
+    id : Long
+    name : String
+    description : String
+    price : Decimal
+    category_id : Long
+    category_name : String
+  }
+
+  entity "facilities" {
+    * _id : ObjectId
+    --
+    id : Long
+    type : String (warehouse | pickup_point)
+    name : String
+    address : String
+    capacity : Int (optional)
+    opening_hours : String (optional)
+  }
+
+  entity "employees" {
+    * _id : ObjectId
+    --
+    id : Long
+    full_name : String
+    email : String
+    phone : String
+    hired_at : Date
+    status : String
+    position : Map { name: String, salary: Decimal }
+    assignments : Array [ { facility_id: Long, facility_name: String, start_date: Date, end_date: Date } ]
+  }
+
+  entity "orders" {
+    * _id : ObjectId
+    --
+    id : Long
+    created_at : Date
+    status : String
+    total : Decimal
+    user : Map { id: Long, full_name: String, email: String }
+    pickup_point : Map { id: Long, name: String, address: String }
+    items : Array [ { product_id: Long, name: String, category_name: String, quantity: Int, price_at_order: Decimal } ]
+  }
+
+}
+
+@enduml
